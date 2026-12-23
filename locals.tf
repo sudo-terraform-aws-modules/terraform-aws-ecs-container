@@ -54,7 +54,7 @@ locals {
   }
 
   container_definition_keys = compact([for key, value in local.container_definition_template : value != null ? key : ""])
-  container_definition_obj  = { for key in local.container_definition_keys : key => lookup(local.container_definition_template, key) }
+  container_definition_obj  = { for key in local.container_definition_keys : key => local.container_definition_template[key] }
 
   container_definition = local.container_definition_obj
 }
